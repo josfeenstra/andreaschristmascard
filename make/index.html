@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Write a Christmas card</title>
+    <meta name="description" content="Write a Christmas card, see it move, and share it as a link." />
+    <meta name="theme-color" content="#f0efe1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/make/main.ts"></script>
+  </head>
+  <body class="tool">
+    <main class="writer">
+      <section class="writer-form" aria-labelledby="h-write">
+        <header class="writer-head">
+          <h1 id="h-write" data-s="heading">Write a card</h1>
+          <p data-s="lead">The words travel inside the link itself. Nothing is stored anywhere.</p>
+        </header>
+
+        <form id="form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="f-to" data-s="to">For</label>
+            <input id="f-to" name="to" type="text" maxlength="60" enterkeyhint="next" />
+          </div>
+          <div class="field">
+            <label for="f-message" data-s="message">Message</label>
+            <textarea id="f-message" name="message" rows="6" maxlength="1200"></textarea>
+            <p class="hint"><span id="count">0</span> / 1200</p>
+          </div>
+          <div class="field">
+            <label for="f-from" data-s="from">From</label>
+            <input id="f-from" name="from" type="text" maxlength="60" />
+          </div>
+
+          <fieldset class="field">
+            <legend data-s="lettering">Lettering on the card</legend>
+            <label class="choice"><input type="radio" name="titleMode" value="painted" checked /> <span data-s="painted">Merry Christmas, as painted</span></label>
+            <label class="choice"><input type="radio" name="titleMode" value="custom" /> <span data-s="ownWords">Your own words</span></label>
+            <textarea id="f-title" name="title" rows="2" maxlength="40" aria-label="Lettering" hidden></textarea>
+            <p class="hint" id="title-hint" data-s="titleHint" hidden>Up to two lines, set in the same face and colour.</p>
+          </fieldset>
+
+          <div class="row">
+            <fieldset class="field">
+              <legend data-s="language">Language</legend>
+              <div class="segmented">
+                <label><input type="radio" name="lang" value="en" /> <span>English</span></label>
+                <label><input type="radio" name="lang" value="nl" /> <span>Nederlands</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend data-s="wind">Wind</legend>
+              <div class="segmented">
+                <label><input type="radio" name="wind" value="0" /> <span data-s="calm">Calm</span></label>
+                <label><input type="radio" name="wind" value="1" /> <span data-s="breeze">Breeze</span></label>
+                <label><input type="radio" name="wind" value="2" /> <span data-s="windy">Windy</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <label class="choice"><input type="checkbox" name="snow" /> <span data-s="snow">Let it snow</span></label>
+        </form>
+
+        <section class="share" aria-labelledby="h-share">
+          <h2 id="h-share" data-s="share">Share it</h2>
+          <div class="link-row">
+            <input id="link" type="text" readonly aria-label="Card link" />
+            <button id="copy" class="btn btn-primary" type="button" data-s="copy">Copy link</button>
+          </div>
+          <p class="hint" id="link-info" role="status"></p>
+          <div class="share-actions">
+            <button id="native-share" class="btn" type="button" hidden data-s="shareVia">Share…</button>
+            <a id="open-card" class="btn" target="_blank" rel="noopener" data-s="openCard">Open the card</a>
+            <button id="toggle-qr" class="btn" type="button" aria-expanded="false" data-s="qr">QR code</button>
+          </div>
+          <div id="qr" class="qr" hidden>
+            <div id="qr-code" class="qr-code"></div>
+            <a id="qr-save" class="btn" download="christmas-card-qr.svg" data-s="qrSave">Save QR code</a>
+          </div>
+        </section>
+
+        <details class="edit">
+          <summary data-s="editExisting">Change a card you already made</summary>
+          <div class="link-row">
+            <input id="paste" type="text" inputmode="url" aria-label="Paste a card link" />
+            <button id="load" class="btn" type="button" data-s="load">Load</button>
+          </div>
+          <p class="hint" id="load-info" role="status"></p>
+        </details>
+        <p class="colophon"><span data-s="credit">Illustration by</span> <a href="https://bergdesigns.nl/" target="_blank" rel="noopener">Andrea van den Berg</a></p>
+      </section>
+
+      <section class="writer-preview" aria-label="Preview">
+        <div class="preview-frame"><iframe id="preview" title="Card preview"></iframe></div>
+        <div class="preview-controls">
+          <button class="btn" type="button" data-seek="0" data-s="pvClosed">Closed</button>
+          <button class="btn" type="button" data-seek="play" data-s="pvPlay">Play</button>
+          <button class="btn" type="button" data-seek="1" data-s="pvMessage">Message</button>
+          <span class="spacer"></span>
+          <div class="segmented small" role="group" aria-label="Preview size">
+            <label><input type="radio" name="pvsize" value="wide" checked /> <span data-s="pvWide">Computer</span></label>
+            <label><input type="radio" name="pvsize" value="phone" /> <span data-s="pvPhone">Phone</span></label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

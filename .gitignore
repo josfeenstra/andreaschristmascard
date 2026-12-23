@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+# the layered source artwork stays local; only the web exports are published
+art/source/
+art/cache/
+shots/
+*.local
+.DS_Store

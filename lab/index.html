@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shape lab</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/lab/main.ts"></script>
+  </head>
+  <body class="tool">
+    <main class="lab">
+      <header>
+        <h1>Shape lab</h1>
+        <p class="lab-lead">One piece of the artwork, blown by the same wind, three ways. Zoom in and drag to compare the edges. The card itself uses the middle one.</p>
+      </header>
+      <div class="lab-controls">
+        <label class="slider">Piece <select id="piece"></select></label>
+        <label class="slider">Zoom <input id="zoom" type="range" min="0" max="1" step="0.001" value="0" /><output id="zoom-out">1×</output></label>
+        <label class="slider">Wind <input id="wind" type="range" min="0" max="3" step="0.05" value="1.5" /><output id="wind-out">1.5</output></label>
+        <label class="choice"><input id="lattice" type="checkbox" checked /> Show lattice</label>
+      </div>
+      <div class="lab-views">
+        <section class="lab-view">
+          <h2>Pixels, box deform</h2>
+          <div class="lab-pane"><canvas id="pane-box"></canvas></div>
+          <p class="lab-stats" id="stats-box"></p>
+        </section>
+        <section class="lab-view">
+          <h2>Pixels, fine lattice</h2>
+          <div class="lab-pane"><canvas id="pane-fine"></canvas></div>
+          <p class="lab-stats" id="stats-fine"></p>
+        </section>
+        <section class="lab-view">
+          <h2>Traced SVG shapes</h2>
+          <div class="lab-pane"><svg id="pane-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg></div>
+          <p class="lab-stats" id="stats-svg"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

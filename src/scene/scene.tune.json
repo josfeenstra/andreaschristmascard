@@ -1,0 +1,44 @@
+{
+ "camera": {
+  "focus": [1898, 1202],
+  "inset": 64,
+  "travel": 2.9,
+  "wall": 12.6
+ },
+ "layers": {
+  "1": { "show": false },
+  "3": { "show": false },
+  "4": { "show": false },
+  "22": { "show": false },
+  "6": { "depth": 10.2, "flex": 0.022, "flutter": 5 },
+  "9": { "depth": 9.4, "flex": 0.03, "flutter": 6 },
+  "10": { "depth": 9.2, "flex": 0.028, "flutter": 6 },
+  "11": { "depth": 9.0, "flex": 0.03, "flutter": 6 },
+  "14": { "depth": 8.2, "flex": 0.03, "flutter": 7 },
+  "16": { "depth": 6.5, "flex": 0.02, "flutter": 9 },
+  "17": { "depth": 2.6, "flex": 0, "flutter": 0 },
+  "18": { "depth": 2.0, "flex": 0.022, "flutter": 9 },
+  "19": { "depth": 1.8, "flex": 0.012, "flutter": 8 },
+  "20": { "depth": 1.55, "flex": 0.02, "flutter": 10 },
+  "21": { "depth": 1.3, "flex": 0.012, "flutter": 10 },
+  "23": { "depth": 1.12, "flex": 0.035, "flutter": 10 },
+  "24": { "depth": 1.0, "flex": 0.03, "flutter": 8 }
+ },
+ "pieces": {
+  "L16-1": {
+   "show": true,
+   "root": [1650, 2393],
+   "appear": [1.5, 2.4],
+   "stage": {
+    "landscape": { "x": 0.74, "height": 1.05, "fadeTop": 0.06 },
+    "portrait": { "x": 0.5, "height": 0.5, "fadeTop": 0.13 }
+   },
+   "name": { "en": "banana", "nl": "banaan" }
+  },
+  "L18-1": { "name": { "en": "tomato", "nl": "tomaat" } },
+  "L19-1": { "root": [3380, 2405], "name": { "en": "pumpkin", "nl": "pompoen" } },
+  "L20-1": { "name": { "en": "beans", "nl": "bonen" } },
+  "L21-1": { "root": [40, 2405] },
+  "L24-1": { "name": { "en": "Brussels sprouts", "nl": "spruitjes" } }
+ }
+}

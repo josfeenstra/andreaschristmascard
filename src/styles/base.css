@@ -1,0 +1,53 @@
+@import '@fontsource/archivo-black/latin-400.css';
+@import '@fontsource/archivo-black/latin-ext-400.css';
+@import '@fontsource/archivo/latin-400.css';
+@import '@fontsource/archivo/latin-ext-400.css';
+@import '@fontsource/archivo/latin-600.css';
+@import '@fontsource/archivo/latin-ext-600.css';
+
+:root {
+  /* colours taken from the artwork */
+  --paper: #f0efe1;
+  --ink: #1f3d30;
+  --ink-soft: #3d6450;
+  --leaf: #429455;
+  --leaf-light: #6ea851;
+  --cream: #dfe7c2;
+  --pepper: #d9783f;
+  --sun: #ebcc6c;
+  --display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --text: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--text);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pepper);
+  outline-offset: 3px;
+}

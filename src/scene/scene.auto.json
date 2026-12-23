@@ -1,0 +1,478 @@
+{
+ "width": 3796,
+ "height": 2405,
+ "background": "#1f3d30",
+ "pieces": [
+  {
+   "id": "L06-1",
+   "layer": 6,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 367,
+   "y": 1054,
+   "w": 2052,
+   "h": 1296,
+   "root": [
+    1393,
+    2346
+   ],
+   "edges": [],
+   "area": 1295367,
+   "colour": "#1a4a36"
+  },
+  {
+   "id": "L06-2",
+   "layer": 6,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 2749,
+   "y": 885,
+   "w": 1047,
+   "h": 1386,
+   "root": [
+    3796,
+    1572
+   ],
+   "edges": [
+    "right"
+   ],
+   "area": 779383,
+   "colour": "#1a4a36"
+  },
+  {
+   "id": "L06-3",
+   "layer": 6,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 0,
+   "y": 0,
+   "w": 1575,
+   "h": 1142,
+   "root": [
+    0,
+    186
+   ],
+   "edges": [
+    "left",
+    "top"
+   ],
+   "area": 518449,
+   "colour": "#194935"
+  },
+  {
+   "id": "L06-4",
+   "layer": 6,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 2213,
+   "y": 529,
+   "w": 902,
+   "h": 794,
+   "root": [
+    2728,
+    1319
+   ],
+   "edges": [],
+   "area": 438224,
+   "colour": "#1a4a36"
+  },
+  {
+   "id": "L06-5",
+   "layer": 6,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 3561,
+   "y": 921,
+   "w": 235,
+   "h": 278,
+   "root": [
+    3796,
+    958
+   ],
+   "edges": [
+    "right"
+   ],
+   "area": 40227,
+   "colour": "#1a4a36"
+  },
+  {
+   "id": "L09-1",
+   "layer": 9,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 2413,
+   "y": 0,
+   "w": 917,
+   "h": 411,
+   "root": [
+    2869,
+    0
+   ],
+   "edges": [
+    "top"
+   ],
+   "area": 220962,
+   "colour": "#1b4f39"
+  },
+  {
+   "id": "L10-1",
+   "layer": 10,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 43,
+   "y": 605,
+   "w": 884,
+   "h": 877,
+   "root": [
+    246,
+    1478
+   ],
+   "edges": [],
+   "area": 311068,
+   "colour": "#1a4a36"
+  },
+  {
+   "id": "L10-2",
+   "layer": 10,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 29,
+   "y": 209,
+   "w": 653,
+   "h": 428,
+   "root": [
+    628,
+    633
+   ],
+   "edges": [],
+   "area": 153300,
+   "colour": "#1a4a36"
+  },
+  {
+   "id": "L11-1",
+   "layer": 11,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 35,
+   "y": 1401,
+   "w": 396,
+   "h": 416,
+   "root": [
+    78,
+    1813
+   ],
+   "edges": [],
+   "area": 82380,
+   "colour": "#1a4a36"
+  },
+  {
+   "id": "L14-1",
+   "layer": 14,
+   "layerName": "Layer 10",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 3205,
+   "y": 1254,
+   "w": 591,
+   "h": 1151,
+   "root": [
+    3796,
+    1964
+   ],
+   "edges": [
+    "bottom",
+    "right"
+   ],
+   "area": 379588,
+   "colour": "#1e533e"
+  },
+  {
+   "id": "L14-2",
+   "layer": 14,
+   "layerName": "Layer 10",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 2894,
+   "y": 0,
+   "w": 902,
+   "h": 837,
+   "root": [
+    3796,
+    458
+   ],
+   "edges": [
+    "right",
+    "top"
+   ],
+   "area": 359495,
+   "colour": "#1e5941"
+  },
+  {
+   "id": "L14-3",
+   "layer": 14,
+   "layerName": "Layer 10",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 2042,
+   "y": 1329,
+   "w": 713,
+   "h": 1076,
+   "root": [
+    2446,
+    2405
+   ],
+   "edges": [
+    "bottom"
+   ],
+   "area": 336412,
+   "colour": "#1e533e"
+  },
+  {
+   "id": "L14-4",
+   "layer": 14,
+   "layerName": "Layer 10",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 966,
+   "y": 0,
+   "w": 684,
+   "h": 889,
+   "root": [
+    1144,
+    0
+   ],
+   "edges": [
+    "top"
+   ],
+   "area": 293121,
+   "colour": "#1e5941"
+  },
+  {
+   "id": "L14-5",
+   "layer": 14,
+   "layerName": "Layer 10",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 994,
+   "y": 1768,
+   "w": 604,
+   "h": 637,
+   "root": [
+    1168,
+    2405
+   ],
+   "edges": [
+    "bottom"
+   ],
+   "area": 273319,
+   "colour": "#1e533e"
+  },
+  {
+   "id": "L14-6",
+   "layer": 14,
+   "layerName": "Layer 10",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 1378,
+   "y": 649,
+   "w": 173,
+   "h": 220,
+   "root": [
+    1490,
+    865
+   ],
+   "edges": [],
+   "area": 21572,
+   "colour": "#1e5941"
+  },
+  {
+   "id": "L16-1",
+   "layer": 16,
+   "layerName": "Layer 13",
+   "kind": "plant",
+   "shownInArt": false,
+   "x": 824,
+   "y": 0,
+   "w": 1878,
+   "h": 2393,
+   "root": [
+    2342,
+    0
+   ],
+   "edges": [
+    "top"
+   ],
+   "area": 1657346,
+   "colour": "#429451"
+  },
+  {
+   "id": "L17-1",
+   "layer": 17,
+   "layerName": "Merry  Christmas",
+   "kind": "title",
+   "shownInArt": true,
+   "x": 646,
+   "y": 553,
+   "w": 2497,
+   "h": 834,
+   "root": [
+    2013,
+    1383
+   ],
+   "edges": [],
+   "area": 691114,
+   "colour": "#d8e1b8"
+  },
+  {
+   "id": "L18-1",
+   "layer": 18,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 3066,
+   "y": 0,
+   "w": 730,
+   "h": 1717,
+   "root": [
+    3649,
+    0
+   ],
+   "edges": [
+    "right",
+    "top"
+   ],
+   "area": 554581,
+   "colour": "#429451"
+  },
+  {
+   "id": "L18-2",
+   "layer": 18,
+   "layerName": "From selection",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 3589,
+   "y": 1969,
+   "w": 158,
+   "h": 429,
+   "root": [
+    3658,
+    2394
+   ],
+   "edges": [],
+   "area": 17217,
+   "colour": "#2a6951"
+  },
+  {
+   "id": "L19-1",
+   "layer": 19,
+   "layerName": "Layer 15",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 0,
+   "y": 1469,
+   "w": 3767,
+   "h": 929,
+   "root": [
+    0,
+    2126
+   ],
+   "edges": [
+    "left"
+   ],
+   "area": 882050,
+   "colour": "#358657"
+  },
+  {
+   "id": "L20-1",
+   "layer": 20,
+   "layerName": "Layer 21",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 929,
+   "y": 0,
+   "w": 2867,
+   "h": 841,
+   "root": [
+    2424,
+    0
+   ],
+   "edges": [
+    "right",
+    "top"
+   ],
+   "area": 554218,
+   "colour": "#429455"
+  },
+  {
+   "id": "L21-1",
+   "layer": 21,
+   "layerName": "Layer 35",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 0,
+   "y": 0,
+   "w": 2705,
+   "h": 2405,
+   "root": [
+    0,
+    1590
+   ],
+   "edges": [
+    "bottom",
+    "left",
+    "top"
+   ],
+   "area": 694196,
+   "colour": "#426951"
+  },
+  {
+   "id": "L23-1",
+   "layer": 23,
+   "layerName": "Layer 35",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 1388,
+   "y": 1183,
+   "w": 1195,
+   "h": 1222,
+   "root": [
+    2006,
+    2405
+   ],
+   "edges": [
+    "bottom"
+   ],
+   "area": 708980,
+   "colour": "#429451"
+  },
+  {
+   "id": "L24-1",
+   "layer": 24,
+   "layerName": "Layer 14",
+   "kind": "plant",
+   "shownInArt": true,
+   "x": 346,
+   "y": 1457,
+   "w": 832,
+   "h": 948,
+   "root": [
+    725,
+    2405
+   ],
+   "edges": [
+    "bottom"
+   ],
+   "area": 417358,
+   "colour": "#2a6951"
+  }
+ ]
+}
