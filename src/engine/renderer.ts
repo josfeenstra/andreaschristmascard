@@ -243,8 +243,9 @@ function swayOf(piece: Piece, index: number): number[] {
   const a = piecePhase(`${piece.id}:${index}`);
   const b = piecePhase(`${index}/${piece.id}`) / 6.283;
   const carries = piece.parts.some((q) => q.carrier === index);
-  // small leaves swing further and quicker than big ones; a branch with leaves on it is stiffer
-  const angle = 0.1 * Math.min(1, Math.max(0.3, 220 / (size + 80))) * (carries ? 0.6 : 1);
+  // small leaves swing further and quicker than big ones; a branch with leaves on it is stiffer,
+  // and what hangs on a leaf or branch mostly goes along with it
+  const angle = 0.085 * Math.min(1, Math.max(0.3, 220 / (size + 80))) * (carries ? 0.6 : 1) * (part.carrier >= 0 ? 0.5 : 1);
   const period = 2.4 + 2.2 * Math.min(1, size / 500) + 0.8 * b;
   return [part.hinge[0], part.hinge[1], part.length, angle, a, 6.283 / period];
 }

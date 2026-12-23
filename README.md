@@ -97,8 +97,8 @@ Edit it in the scene studio (`npm run dev`, then `/studio/`, then Save).
 ## Sound
 
 Four sounds in `public/audio/`: a whoosh as the envelope arrives, paper as it
-opens, a small ta-da when the card is out, and a marimba loop (eight bars,
-100 bpm) while the camera walks. They are synthesised, with no samples, by
+opens, one low ping when the card is out, and a loop of low mallets and small drums
+(eight bars, 100 bpm) while the camera walks. They are synthesised, with no samples, by
 `tools/sounds.ts`, which renders them with a separate synth engine that is not
 part of this repository (`SYNTH_DIR` points at it). Browsers only allow sound
 after a tap, so the arriving whoosh is heard only where the browser already

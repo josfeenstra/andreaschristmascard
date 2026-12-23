@@ -5,8 +5,8 @@
  *
  *   whoosh  the card arriving from the top     noise through the synth's filters
  *   paper   the envelope being opened          the same, in short crackles
- *   tada    the card revealed                  the theme's mallet voice
- *   theme   the walk through the garden        mallets and three small drums, eight bars
+ *   tada    the card revealed                  one low ping on the mallet voice
+ *   theme   the walk through the garden        low mallets and three small drums, eight bars
  *
  * Run (from the project root; needs bun and ffmpeg with libmp3lame):
  *
@@ -114,7 +114,7 @@ const drums = (n: number, steps: Record<string, (number | [number, 2])[]>, param
 
 /* ---------- theme ---------- */
 
-/** One bar a line: eighths, C major pentatonic. Bars four and eight end on a rest, where the loop turns. */
+/** Not played any more: the high lead was too much. Kept for reference. */
 export const MELODY = [
   'e5 g5 a5 g5 e5 ~ c5 ~',
   'd5 e5 g5 e5 d5 ~ a4 ~',
@@ -125,7 +125,7 @@ export const MELODY = [
   'c6 a5 g5 e5 g5 ~ a5 ~',
   'g5 e5 d5 ~ c5 ~ ~ ~',
 ];
-/** Under it, the same mallets two octaves down. */
+/** The tune: low mallets, one bar a line, eighths. The fourth bar ends on a rest, where the loop turns. */
 export const BASS = ['c3 ~ ~ g3 ~ ~ g3 ~', 'a2 ~ ~ e3 ~ ~ e3 ~', 'c3 ~ ~ g3 ~ ~ g3 ~', 'g2 ~ ~ d3 ~ ~ ~ ~'];
 /** Sixteenths of the bar each drum is struck on ([n, 2]: harder). Nothing after step 12 but the shaker. */
 export const LOW_BONGO = { tom: [[0, 2], 3, 6, 10] as (number | [number, 2])[] };
@@ -136,18 +136,14 @@ function theme(): Stereo {
   const alt = (bars: string[]) => `<${bars.map((b) => `[${b}]`).join(' ')}>`;
   const rack = board(
     [
-      node('notes', 1, { text: alt(MELODY), gate: 0.5, oct: 0 }),
-      { ...node('patch', 1), params: kitPatch(mallet(0.62, 0.32, 0.16), 'mallet', 8) },
       node('notes', 2, { text: alt(BASS), gate: 0.5, oct: 0 }),
-      { ...node('patch', 2), params: kitPatch(mallet(0.3, 0.5, 0.1), 'low mallet', 4) },
+      { ...node('patch', 2), params: kitPatch(mallet(0.55, 0.5, 0.1), 'low mallet', 4) },
       drums(1, LOW_BONGO, { tune: 1.55, decay: 0.55, level: 0.32 }),
       drums(2, HIGH_BONGO, { tune: 2.3, decay: 0.4, level: 0.27 }),
       drums(3, SHAKER, { tune: 1.2, decay: 0.7, level: 0.3 }),
       node('output', 1, { volume: 0.8 }),
     ],
     [
-      ['notes-1', 'patch-1'],
-      ['patch-1', 'output-1'],
       ['notes-2', 'patch-2'],
       ['patch-2', 'output-1'],
       ['drums-1', 'output-1'],
@@ -187,30 +183,26 @@ function theme(): Stereo {
 /* ---------- tada ---------- */
 
 function tada(): Stereo {
+  // one low ping (c4), without the mallet's high partial
+  const voice = mallet(0.6, 0.7, 0.2);
+  voice.osc = [
+    { wave: 'sine', octave: 0, detune: 0, level: 1 },
+    { wave: 'sine', octave: 1, detune: 0, level: 0.18 },
+    { wave: 'triangle', octave: 0, detune: 0, level: 0.1 },
+  ];
   const rack = board(
-    [node('keys', 1), { ...node('patch', 1), params: kitPatch(mallet(0.5, 0.55, 0.24), 'mallet', 8) }, node('output', 1, { volume: 0.8 })],
+    [node('keys', 1), { ...node('patch', 1), params: kitPatch(voice, 'ping', 4) }, node('output', 1, { volume: 0.8 })],
     [
       ['keys-1', 'patch-1'],
       ['patch-1', 'output-1'],
     ],
     120,
   );
-  // "ta": three quick steps up; "da": the chord they were heading for
-  const hits: [number, number[]][] = [
-    [0.02, [79]], // g5
-    [0.11, [84]], // c6
-    [0.2, [88]], // e6
-    [0.36, [72, 84, 88, 91, 96]], // c5 c6 e6 g6 c7
+  const at: [number, (send: (m: unknown) => void) => void][] = [
+    [0.02, (send) => send({ t: 'cmd', id: 'keys-1', cmd: 'on', a: { id: 'ping', note: 60 } })],
+    [0.2, (send) => send({ t: 'cmd', id: 'keys-1', cmd: 'off', a: { id: 'ping', note: 60 } })],
   ];
-  const at: [number, (send: (m: unknown) => void) => void][] = [];
-  for (const [when, notes] of hits) {
-    for (const note of notes) {
-      const id = `k${when}-${note}`;
-      at.push([when, (send) => send({ t: 'cmd', id: 'keys-1', cmd: 'on', a: { id, note } })]);
-      at.push([when + 0.12, (send) => send({ t: 'cmd', id: 'keys-1', cmd: 'off', a: { id, note } })]);
-    }
-  }
-  const out = render(rack, 1.7, at);
+  const out = render(rack, 1.4, at);
   fade(out, 0, 0.35);
   return out;
 }
