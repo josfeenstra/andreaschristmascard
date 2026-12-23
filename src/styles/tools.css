@@ -262,7 +262,7 @@ input[type='checkbox'] {
 }
 .stage-box.is-phone { width: auto; aspect-ratio: 390 / 844; }
 .stage-box.is-tablet { width: auto; aspect-ratio: 820 / 1180; }
-.stage-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #0d1c22; }
 .root-handle {
   position: absolute;
   left: 0;

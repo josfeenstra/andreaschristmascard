@@ -8,15 +8,15 @@ const ui = {
   en: {
     title: 'Write a Christmas card',
     heading: 'Write a card',
-    lead: 'The words travel inside the link itself. Nothing is stored anywhere.',
+    lead: 'Your words ride along inside the link. Nothing is saved anywhere.',
     to: 'For',
     toPh: 'Sam',
     message: 'Message',
-    messagePh: 'Wishing you…',
-    from: 'From',
+    messagePh: 'Write something nice…',
+    from: 'From (signed “~ name”)',
     fromPh: 'Andrea',
     lettering: 'Lettering on the card',
-    painted: 'Merry Christmas, as painted',
+    painted: 'Merry Christmas!',
     ownWords: 'Your own words',
     titleHint: 'Up to two lines, set in the same face and colour.',
     language: 'Language of the card',
@@ -37,7 +37,8 @@ const ui = {
     loaded: 'Loaded. Change it above and copy the new link.',
     notACard: 'That does not look like a card link.',
     credit: 'Illustration by',
-    pvClosed: 'Closed',
+    pvEnvelope: 'Envelope',
+    pvClosed: 'Card',
     pvPlay: 'Play',
     pvMessage: 'Message',
     pvWide: 'Computer',
@@ -50,15 +51,15 @@ const ui = {
   nl: {
     title: 'Schrijf een kerstkaart',
     heading: 'Schrijf een kaart',
-    lead: 'De woorden reizen mee in de link zelf. Er wordt nergens iets opgeslagen.',
+    lead: 'Je woorden reizen mee in de link. Er wordt niets opgeslagen.',
     to: 'Voor',
     toPh: 'Sam',
     message: 'Bericht',
-    messagePh: 'Ik wens je…',
-    from: 'Van',
+    messagePh: 'Schrijf iets liefs…',
+    from: 'Van (ondertekend met “~ naam”)',
     fromPh: 'Andrea',
     lettering: 'Tekst op de kaart',
-    painted: 'Merry Christmas, zoals geschilderd',
+    painted: 'Merry Christmas!',
     ownWords: 'Eigen woorden',
     titleHint: 'Maximaal twee regels, in hetzelfde lettertype en dezelfde kleur.',
     language: 'Taal van de kaart',
@@ -79,7 +80,8 @@ const ui = {
     loaded: 'Geladen. Pas de kaart hierboven aan en kopieer de nieuwe link.',
     notACard: 'Dat lijkt geen kaartlink te zijn.',
     credit: 'Illustratie van',
-    pvClosed: 'Dicht',
+    pvEnvelope: 'Envelop',
+    pvClosed: 'Kaart',
     pvPlay: 'Afspelen',
     pvMessage: 'Bericht',
     pvWide: 'Computer',
@@ -256,7 +258,8 @@ $('load').addEventListener('click', async () => {
 for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-seek]')) {
   btn.addEventListener('click', () => {
     const v = btn.dataset.seek!;
-    preview.contentWindow?.postMessage(v === 'play' ? { type: 'card:play' } : { type: 'card:seek', t: Number(v) }, location.origin);
+    const msg = v === 'play' ? { type: 'card:play' } : v === 'envelope' ? { type: 'card:envelope' } : { type: 'card:seek', t: Number(v) };
+    preview.contentWindow?.postMessage(msg, location.origin);
   });
 }
 for (const input of document.querySelectorAll<HTMLInputElement>('input[name="pvsize"]')) {

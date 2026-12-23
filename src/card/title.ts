@@ -4,8 +4,9 @@ import type { Piece } from '../scene/scene';
 export async function renderTitle(text: string, piece: Piece, tier: 1 | 2): Promise<HTMLCanvasElement> {
   const k = tier / 2;
   const canvas = document.createElement('canvas');
-  canvas.width = Math.round(piece.w * k);
-  canvas.height = Math.round(piece.h * k);
+  // the size of the lettering's own image, so the new words land in the same place
+  canvas.width = Math.round(piece.atlas[0] * k);
+  canvas.height = Math.round(piece.atlas[1] * k);
   const ctx = canvas.getContext('2d')!;
   const family = '"Archivo Black", "Arial Black", Impact, sans-serif';
   try {

@@ -15,7 +15,7 @@
       <section class="writer-form" aria-labelledby="h-write">
         <header class="writer-head">
           <h1 id="h-write" data-s="heading">Write a card</h1>
-          <p data-s="lead">The words travel inside the link itself. Nothing is stored anywhere.</p>
+          <p data-s="lead">Your words ride along inside the link. Nothing is saved anywhere.</p>
         </header>
 
         <form id="form" autocomplete="off" novalidate>
@@ -35,7 +35,7 @@
 
           <fieldset class="field">
             <legend data-s="lettering">Lettering on the card</legend>
-            <label class="choice"><input type="radio" name="titleMode" value="painted" checked /> <span data-s="painted">Merry Christmas, as painted</span></label>
+            <label class="choice"><input type="radio" name="titleMode" value="painted" checked /> <span data-s="painted">Merry Christmas!</span></label>
             <label class="choice"><input type="radio" name="titleMode" value="custom" /> <span data-s="ownWords">Your own words</span></label>
             <textarea id="f-title" name="title" rows="2" maxlength="40" aria-label="Lettering" hidden></textarea>
             <p class="hint" id="title-hint" data-s="titleHint" hidden>Up to two lines, set in the same face and colour.</p>
@@ -93,7 +93,8 @@
       <section class="writer-preview" aria-label="Preview">
         <div class="preview-frame"><iframe id="preview" title="Card preview"></iframe></div>
         <div class="preview-controls">
-          <button class="btn" type="button" data-seek="0" data-s="pvClosed">Closed</button>
+          <button class="btn" type="button" data-seek="envelope" data-s="pvEnvelope">Envelope</button>
+          <button class="btn" type="button" data-seek="0" data-s="pvClosed">Card</button>
           <button class="btn" type="button" data-seek="play" data-s="pvPlay">Play</button>
           <button class="btn" type="button" data-seek="1" data-s="pvMessage">Message</button>
           <span class="spacer"></span>

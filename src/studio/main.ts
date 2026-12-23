@@ -62,7 +62,7 @@ function renderList() {
     sw.className = 'swatch';
     sw.style.background = p.colour;
     const label = document.createElement('span');
-    label.textContent = (p.name?.en ? `${p.name.en} · ` : p.kind === 'title' ? 'lettering · ' : '') + p.id;
+    label.textContent = (p.kind === 'title' ? 'lettering · ' : '') + p.id + (p.parts.length ? ` · ${p.parts.length} parts` : '');
     const depth = document.createElement('span');
     depth.className = 'depth';
     depth.textContent = p.depth.toFixed(2);
@@ -80,7 +80,7 @@ function select(id: string | null) {
   syncPanel();
 }
 
-function bind(rangeId: string, numId: string, key: 'depth' | 'flex' | 'flutter') {
+function bind(rangeId: string, numId: string, key: 'depth' | 'flex' | 'swing') {
   const range = $<HTMLInputElement>(rangeId);
   const num = $<HTMLInputElement>(numId);
   const apply = (value: number) => {
@@ -95,35 +95,21 @@ function bind(rangeId: string, numId: string, key: 'depth' | 'flex' | 'flutter')
 }
 bind('p-depth', 'p-depth-n', 'depth');
 bind('p-flex', 'p-flex-n', 'flex');
-bind('p-flutter', 'p-flutter-n', 'flutter');
+bind('p-swing', 'p-swing-n', 'swing');
 
 function syncPanel() {
   const p = piece(selected);
   $('piece-panel').hidden = !p;
   if (!p) return;
-  $('piece-title').textContent = `${p.name?.en ?? (p.kind === 'title' ? 'Lettering' : 'Piece')} · ${p.id}`;
-  for (const [key, value] of [['depth', p.depth], ['flex', p.flex], ['flutter', p.flutter]] as const) {
+  $('piece-title').textContent = `${p.kind === 'title' ? 'Lettering' : 'Piece'} · ${p.id}`;
+  for (const [key, value] of [['depth', p.depth], ['flex', p.flex], ['swing', p.swing]] as const) {
     $<HTMLInputElement>(`p-${key}`).value = String(value);
     $<HTMLInputElement>(`p-${key}-n`).value = String(Number(value.toFixed(3)));
   }
-  $<HTMLInputElement>('p-name-en').value = p.name?.en ?? '';
-  $<HTMLInputElement>('p-name-nl').value = p.name?.nl ?? '';
   $<HTMLInputElement>('p-show').checked = p.show;
-  $('p-root').textContent = `Root at ${Math.round(p.root[0])}, ${Math.round(p.root[1])} · box ${p.w} × ${p.h} px` + (p.stage ? ' · staged at the end (edit poses in the JSON file)' : '');
+  $('p-root').textContent = `Root at ${Math.round(p.root[0])}, ${Math.round(p.root[1])} · box ${p.w} × ${p.h} px · ${p.parts.length} swinging parts` + (p.stage ? ' · staged at the end (edit poses in the JSON file)' : '');
 }
 
-for (const lang of ['en', 'nl'] as const) {
-  $<HTMLInputElement>(`p-name-${lang}`).addEventListener('change', (e) => {
-    if (!selected) return;
-    const value = (e.target as HTMLInputElement).value.trim();
-    const pt = pieceTune(selected);
-    pt.name = { ...pt.name };
-    if (value) pt.name[lang] = value;
-    else delete pt.name[lang];
-    if (!Object.keys(pt.name).length) delete pt.name;
-    rebuild();
-  });
-}
 $<HTMLInputElement>('p-show').addEventListener('change', (e) => {
   if (!selected) return;
   pieceTune(selected).show = (e.target as HTMLInputElement).checked;
@@ -133,14 +119,14 @@ $('p-layer').addEventListener('click', () => {
   const p = piece(selected);
   if (!p) return;
   const layer = (tune.layers[String(p.layer)] ??= {});
-  Object.assign(layer, { depth: p.depth, flex: p.flex, flutter: p.flutter });
+  Object.assign(layer, { depth: p.depth, flex: p.flex, swing: p.swing });
   for (const other of scene.pieces) {
     if (other.layer !== p.layer) continue;
     const pt = tune.pieces[other.id];
     if (pt) {
       delete pt.depth;
       delete pt.flex;
-      delete pt.flutter;
+      delete pt.swing;
     }
   }
   rebuild();
@@ -288,7 +274,6 @@ function frame(now: number) {
   renderer.draw(view, {
     time,
     wind: Number($<HTMLInputElement>('wind').value),
-    backdrop: [0.941, 0.937, 0.882],
     lattice: $<HTMLInputElement>('box').checked ? 'box' : 'fine',
     showLattice: $<HTMLInputElement>('lattice').checked,
     selected,

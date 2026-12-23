@@ -43,15 +43,11 @@
           <h2 id="piece-title">Piece</h2>
           <label class="slider">Depth <input id="p-depth" type="range" min="0.6" max="12.4" step="0.05" /><input id="p-depth-n" class="num" type="number" min="0.6" max="12.4" step="0.05" /></label>
           <label class="slider">Sway <input id="p-flex" type="range" min="0" max="0.12" step="0.001" /><input id="p-flex-n" class="num" type="number" min="0" max="0.5" step="0.001" /></label>
-          <label class="slider">Flutter <input id="p-flutter" type="range" min="0" max="30" step="0.5" /><input id="p-flutter-n" class="num" type="number" min="0" max="80" step="0.5" /></label>
-          <div class="pair">
-            <label>Name (English) <input id="p-name-en" type="text" /></label>
-            <label>Name (Dutch) <input id="p-name-nl" type="text" /></label>
-          </div>
+          <label class="slider">Leaf swing <input id="p-swing" type="range" min="0" max="3" step="0.05" /><input id="p-swing-n" class="num" type="number" min="0" max="6" step="0.05" /></label>
           <p class="hint" id="p-root"></p>
           <div class="share-actions">
             <label class="choice"><input id="p-show" type="checkbox" /> Shown</label>
-            <button id="p-layer" class="btn" type="button">Apply depth, sway, flutter to its whole layer</button>
+            <button id="p-layer" class="btn" type="button">Apply depth, sway, leaf swing to its whole layer</button>
             <button id="p-reset" class="btn" type="button">Reset piece</button>
             <button id="p-kick" class="btn" type="button">Rustle</button>
           </div>

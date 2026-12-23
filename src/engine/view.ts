@@ -33,8 +33,8 @@ export interface View {
   landscape: boolean;
   /** 0 while the card is closed, 1 once the viewport is filled */
   opened: number;
-  /** the card's window on screen: centre and half size in CSS pixels, corner radius */
-  frame: { x: number; y: number; hw: number; hh: number; r: number };
+  /** the card's window on screen: centre and half size in CSS pixels, corner radius, width of the paper around it */
+  frame: { x: number; y: number; hw: number; hh: number; r: number; mat: number };
 }
 
 export interface Placement {
@@ -50,8 +50,9 @@ export interface Placement {
   fadeTop: number;
 }
 
-const PARALLAX = 58; // artwork pixels the nearest plane shifts at full offset
+const PARALLAX = 84; // artwork pixels the nearest plane shifts at full offset
 const PASS_FADE: [number, number] = [2.3, 3.9]; // planes fade out between these magnifications
+const TITLE_FADE: [number, number] = [0.012, 0.1]; // share of the journey over which the lettering fades
 const OPEN_UNTIL = 0.3; // share of the journey spent opening the card to full screen
 
 export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -68,14 +69,14 @@ export function computeView(scene: Scene, vw: number, vh: number, t: number, ox 
   const iw = scene.width - 2 * cam.inset;
   const ih = scene.height - 2 * cam.inset;
   const landscape = vw / vh >= 1.1;
-  // closed: the whole card with room below it for a line of text
-  const closedS = Math.min((vw * (landscape ? 0.8 : 0.9)) / iw, (vh * (landscape ? 0.7 : 0.6)) / ih);
+  // closed: the whole card with room below it for a line of text and the studio's mark
+  const closedS = Math.min((vw * (landscape ? 0.74 : 0.86)) / iw, (vh * (landscape ? 0.6 : 0.56)) / ih);
   // open: the artwork fills the viewport
   const openS = Math.max(vw / iw, vh / ih) * 1.03;
   const opened = easeInOutCubic(clamp01(t / OPEN_UNTIL));
   const S = closedS * Math.pow(openS / closedS, opened);
   const c = cam.travel * dollyEase(clamp01(t));
-  const cy = vh * (0.455 + 0.045 * opened);
+  const cy = vh * (0.43 + 0.07 * opened);
   const mWall = cam.wall / (cam.wall - c);
   const hw = (iw / 2) * mWall * S;
   const hh = (ih / 2) * mWall * S;
@@ -93,21 +94,24 @@ export function computeView(scene: Scene, vw: number, vh: number, t: number, ox 
     endC: cam.travel,
     landscape,
     opened,
-    frame: { x: vw / 2, y: cy, hw, hh, r: Math.min(Math.max(40 * mWall * S, 4), 18) },
+    frame: { x: vw / 2, y: cy, hw, hh, r: 5, mat: Math.max(7, 0.03 * (iw + ih) * 0.5 * closedS) * (S / closedS) },
   };
 }
 
 export function place(scene: Scene, piece: Piece, v: View): Placement {
   const cam = scene.camera;
-  const rel = piece.depth - v.c;
+  // the lettering is printed on the card: it stays where it is and fades as the journey starts
+  const fixed = piece.kind === 'title';
+  const depth = fixed ? cam.wall : piece.depth;
+  const rel = depth - v.c;
   if (rel <= 0.04) return { visible: false, scale: 0, tx: 0, ty: 0, alpha: 0, m: Infinity, fadeTop: 0 };
-  const m = piece.depth / rel;
-  let alpha = 1 - smoothstep(PASS_FADE[0], PASS_FADE[1], m);
+  const m = depth / rel;
+  let alpha = fixed ? 1 - smoothstep(TITLE_FADE[0], TITLE_FADE[1], v.t) : 1 - smoothstep(PASS_FADE[0], PASS_FADE[1], m);
   if (piece.appear) alpha *= smoothstep(piece.appear[0], piece.appear[1], v.c);
   if (alpha <= 0.003) return { visible: false, scale: 0, tx: 0, ty: 0, alpha: 0, m, fadeTop: 0 };
 
   // sideways camera offset: near planes slide more than the wall, which stays put
-  const slide = PARALLAX * (Math.min(1 / rel, 5) - 1 / (cam.wall - v.c));
+  const slide = fixed ? 0 : PARALLAX * (Math.min(1 / rel, 5) - 1 / (cam.wall - v.c));
   const sx = -v.ox * slide;
   const sy = -v.oy * slide * 0.6;
 
@@ -117,14 +121,9 @@ export function place(scene: Scene, piece: Piece, v: View): Placement {
   let px = 0; // extra offset in artwork pixels
   let py = 0;
   let fadeTop = 0;
-  if (piece.kind === 'title') {
-    // the lettering never grows wider than the viewport, so it stays readable while passing
-    f = Math.min(1, (0.92 * v.vw) / (piece.w * v.S * m));
-    ax = piece.x + piece.w / 2;
-    ay = piece.y + piece.h / 2;
-  } else if (piece.stage) {
+  if (piece.stage) {
     const pose = v.landscape ? piece.stage.landscape : piece.stage.portrait;
-    const mEnd = piece.depth / (piece.depth - v.endC);
+    const mEnd = depth / (depth - v.endC);
     f = (pose.height * v.vh) / (piece.h * v.endS * mEnd);
     ax = piece.root[0];
     ay = piece.root[1];

@@ -16,7 +16,7 @@ const select = $<HTMLSelectElement>('piece');
 for (const p of choices) {
   const o = document.createElement('option');
   o.value = p.id;
-  o.textContent = (p.name?.en ? `${p.name.en} · ` : '') + p.id;
+  o.textContent = p.id;
   select.append(o);
 }
 
@@ -137,10 +137,10 @@ function frame(now: number) {
     vw: size, vh: size, t: 1, S, c: 0,
     cx: size / 2 - (centre.x - focusX) * S, cy: size / 2 - (centre.y - focusY) * S,
     ox: 0, oy: 0, endS: S, endC: 0, landscape: true, opened: 1,
-    frame: { x: size / 2, y: size / 2, hw: 1e6, hh: 1e6, r: 0 },
+    frame: { x: size / 2, y: size / 2, hw: 1e6, hh: 1e6, r: 0, mat: 0 },
   };
   const showLattice = $<HTMLInputElement>('lattice').checked;
-  const common = { time, wind, backdrop: [0.12, 0.24, 0.19] as [number, number, number], showLattice };
+  const common = { time, wind, showLattice };
   boxRenderer.resize(size, size);
   boxRenderer.draw(view, { ...common, lattice: 'box' });
   fineRenderer.resize(size, size);

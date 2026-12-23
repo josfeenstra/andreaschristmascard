@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>A Christmas card for you</title>
     <meta name="description" content="Someone sent you a Christmas card. Open it and step into the garden." />
-    <meta name="theme-color" content="#f0efe1" />
+    <meta name="theme-color" content="#0c1a20" />
     <meta name="robots" content="noindex" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="A Christmas card for you" />
@@ -19,12 +19,32 @@
     <script type="module" src="/src/card/main.ts"></script>
   </head>
   <body>
-    <main id="app" class="card" data-state="closed">
-      <canvas id="stage" class="stage" aria-hidden="true"></canvas>
-      <div id="poster" class="poster"><img src="%BASE_URL%scene/poster.jpg" alt="" width="1600" height="1014" /></div>
+    <main id="app" class="card" data-state="closed" data-stage="card">
+      <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+      <!-- the envelope the card arrives in: its back, then the card, then its front -->
+      <div id="env-back" class="env env-back" aria-hidden="true">
+        <div class="env-paper"></div>
+        <div id="env-flap-open" class="env-flap env-flap-open"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 0H100L50 37Z" /></svg></div>
+      </div>
+
+      <div id="lift" class="lift">
+        <canvas id="stage" class="stage" aria-hidden="true"></canvas>
+        <div id="poster" class="poster"><img src="%BASE_URL%scene/poster.jpg" alt="" width="1600" height="1014" /></div>
+      </div>
+
+      <div id="env-front" class="env env-front" aria-hidden="true">
+        <div class="env-pocket">
+          <svg viewBox="0 0 100 64" preserveAspectRatio="none">
+            <path class="env-sides" d="M0 0L50 35L100 0V64H0Z" />
+            <path class="env-bottom" d="M0 64L50 29L100 64Z" />
+          </svg>
+          <p id="env-for" class="env-for"></p>
+        </div>
+        <div id="env-flap" class="env-flap"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 0H100L50 37Z" /></svg></div>
+      </div>
 
       <section id="intro" class="intro">
-        <p id="intro-for" class="intro-for"></p>
         <button id="open" class="open" type="button"><span id="open-label">Tap to open</span></button>
       </section>
 
@@ -36,7 +56,17 @@
         </div>
       </article>
 
-      <div id="tag" class="tag" aria-hidden="true"></div>
+      <a id="logo" class="logo" href="https://bergdesigns.nl/" target="_blank" rel="noopener" aria-label="Berg designs, the studio of Andrea van den Berg (opens bergdesigns.nl)">
+        <img src="%BASE_URL%brand/berg.jpg" alt="Berg." width="360" height="360" />
+      </a>
+
+      <button id="mute" class="mute" type="button" aria-pressed="false" aria-label="Sound">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor" />
+          <path class="mute-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path class="mute-off" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
 
       <nav id="bar" class="bar" aria-label="Card">
         <button id="replay" class="bar-btn" type="button">

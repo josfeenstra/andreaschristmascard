@@ -1,11 +1,22 @@
 @import './base.css';
 
+@import '@fontsource/caveat/latin-700.css';
+@import '@fontsource/caveat/latin-ext-700.css';
+
+:root {
+  --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --night: #0b161b;
+  --envelope: #efe8d6;
+}
+
 body {
   overflow: hidden;
   overscroll-behavior: none;
+  background: var(--night);
   transition: background-color 0.6s;
 }
 
+/* a winter night: dark blue-green, lighter behind the card */
 .card {
   position: fixed;
   inset: 0;
@@ -14,12 +25,31 @@ body {
   -webkit-user-select: none;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(90% 70% at 50% 40%, rgba(60, 110, 120, 0.34) 0%, rgba(30, 62, 74, 0.16) 45%, rgba(0, 0, 0, 0) 75%),
+    linear-gradient(#0c1a22 0%, #0e2027 55%, #08131a 100%);
 }
 
 .card[data-state='closed'] {
   cursor: pointer;
 }
 
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* the card: the layered picture, and the flat one shown until the layers are ready */
+.lift {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  will-change: transform;
+}
 .stage {
   position: absolute;
   inset: 0;
@@ -27,13 +57,11 @@ body {
   height: 100%;
   display: block;
 }
-
-/* the flattened artwork, shown in the card's place until the layers are ready */
 .poster {
   position: absolute;
   overflow: hidden;
   background: var(--ink);
-  box-shadow: 0 1.2vmin 3.5vmin -1vmin rgba(13, 23, 15, 0.42);
+  box-shadow: 0 0 0 var(--mat, 12px) #f6f2e5, 0 2.4vmin 5vmin 0 rgba(0, 0, 0, 0.5);
   transition: opacity 0.5s 0.05s;
   pointer-events: none;
 }
@@ -45,24 +73,111 @@ body {
   opacity: 0;
 }
 
+/* the envelope */
+.env {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+  --fold: rgba(96, 84, 56, 0.2);
+}
+.card[data-stage='sealed'] .env,
+.card[data-stage='unsealing'] .env {
+  display: block;
+}
+.env-back {
+  z-index: 1;
+}
+.env-front {
+  z-index: 3;
+}
+.env-paper {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--env-r, 10px);
+  background: linear-gradient(#c8bea3, #d6cdb5);
+  box-shadow: 0 2.6vmin 6vmin -1vmin rgba(0, 0, 0, 0.7), 0 0.3vmin 0.9vmin rgba(0, 0, 0, 0.4);
+}
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--env-r, 10px);
+  overflow: hidden;
+}
+.env svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.env path {
+  stroke: var(--fold);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.env-sides {
+  fill: #e9e1cd;
+}
+.env-bottom {
+  fill: var(--envelope);
+}
+.env-flap {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 0.4vmin 0.5vmin rgba(40, 32, 12, 0.28));
+}
+.env-flap path {
+  fill: #f4eedf;
+}
+.env-flap-open {
+  visibility: hidden;
+  filter: none;
+  transform: perspective(900px) rotateX(-180deg);
+}
+.env-flap-open path {
+  fill: #d2c8ae;
+}
+.env-for {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 60%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: calc(var(--env-h, 300px) * 0.16);
+  line-height: 1;
+  color: #2a4a3a;
+  transform: rotate(-2.5deg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .intro {
   position: absolute;
   left: 0;
   right: 0;
+  z-index: 7;
   display: grid;
   justify-items: center;
-  gap: 0.55rem;
   padding: 0 1rem;
   text-align: center;
   will-change: opacity;
+  transition: opacity 0.4s;
 }
-.intro-for {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(1.15rem, 1rem + 1.4vw, 1.9rem);
-  line-height: 1.1;
-  letter-spacing: 0.005em;
-  overflow-wrap: anywhere;
+.card[data-stage='unsealing'] .intro,
+.card[data-stage='waiting'] .intro {
+  opacity: 0 !important;
+}
+/* before the envelope has dropped in there is only the night */
+.card[data-stage='waiting'] .lift {
+  visibility: hidden;
 }
 .open {
   border: 0;
@@ -70,8 +185,8 @@ body {
   padding: 0.5rem 0.9rem;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.98rem;
-  color: var(--ink-soft);
+  font-size: 1rem;
+  color: var(--cream);
   border-radius: 999px;
 }
 .open span {
@@ -79,13 +194,84 @@ body {
   animation: nudge 2.6s ease-in-out infinite;
 }
 @keyframes nudge {
-  0%, 100% { transform: translateY(0); opacity: 0.72; }
+  0%, 100% { transform: translateY(0); opacity: 0.62; }
   50% { transform: translateY(-3px); opacity: 1; }
+}
+
+/* the studio's mark, on the night behind the card */
+.logo {
+  position: absolute;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 7;
+  width: clamp(56px, 10vmin, 92px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.8vmin 2.2vmin -0.6vmin rgba(0, 0, 0, 0.75);
+  transform: translateX(-50%);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.3);
+  cursor: pointer;
+}
+.logo img {
+  width: 78%;
+  height: 78%;
+  display: block;
+}
+.logo:hover,
+.logo:focus-visible {
+  transform: translateX(-50%) scale(1.08) rotate(-4deg);
+}
+@media (max-height: 520px) {
+  .logo {
+    left: auto;
+    right: max(0.9rem, env(safe-area-inset-right));
+    transform: none;
+  }
+  .logo:hover,
+  .logo:focus-visible {
+    transform: scale(1.08) rotate(-4deg);
+  }
+}
+
+.mute {
+  position: absolute;
+  top: max(0.7rem, env(safe-area-inset-top));
+  right: max(0.7rem, env(safe-area-inset-right));
+  z-index: 9;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 28, 34, 0.55);
+  color: var(--cream);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.mute:hover {
+  background: rgba(20, 44, 50, 0.85);
+}
+.mute .mute-off,
+.mute[aria-pressed='true'] .mute-on {
+  display: none;
+}
+.mute[aria-pressed='true'] .mute-off {
+  display: inline;
+}
+.mute[aria-pressed='true'] {
+  color: rgba(223, 231, 194, 0.6);
 }
 
 /* the message, on the deepest plane */
 .message {
   position: absolute;
+  z-index: 7;
   display: grid;
   align-items: center;
   color: var(--cream);
@@ -123,12 +309,23 @@ body {
   white-space: pre-wrap;
 }
 .msg-from {
-  margin: 1.1em 0 0;
-  font-family: var(--display);
-  font-size: 1.12em;
-  line-height: 1.15;
+  margin: 0.5em 0 0;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 2.1em;
+  line-height: 1.05;
   color: var(--sun);
   overflow-wrap: anywhere;
+  transform: rotate(-2deg);
+  transform-origin: 0 50%;
+}
+/* nothing written yet: a place to write */
+.message.is-placeholder .msg-body p {
+  padding: 0.85em 1.1em;
+  border: 2px dashed rgba(223, 231, 194, 0.42);
+  border-radius: 0.8em;
+  color: rgba(223, 231, 194, 0.72);
+  font-style: italic;
 }
 .msg-to:empty,
 .msg-from:empty {
@@ -149,29 +346,9 @@ body {
   transition-delay: 0s;
 }
 
-/* a plant's name, where it was touched */
-.tag {
-  position: absolute;
-  left: 0;
-  top: 0;
-  padding: 0.3rem 0.7rem 0.34rem;
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 0.92rem;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s;
-  box-shadow: 0 4px 14px -6px rgba(8, 20, 12, 0.6);
-}
-.tag.is-shown {
-  opacity: 1;
-}
-
 .bar {
   position: absolute;
+  z-index: 8;
   left: 0;
   right: 0;
   bottom: 0;
@@ -245,6 +422,9 @@ body {
 }
 .card.is-flat[data-state='open'] {
   background: var(--ink);
+}
+.card.is-flat[data-state='open'] .logo {
+  display: none;
 }
 
 .noscript {

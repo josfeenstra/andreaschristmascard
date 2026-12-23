@@ -18,6 +18,7 @@ from __future__ import annotations
 import itertools
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -26,6 +27,7 @@ from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from psd import read_psd  # noqa: E402
+from parts import cut_parts, pack  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'art/source/Andrea_art.psd')
@@ -171,6 +173,22 @@ def auto_root(mask: np.ndarray, box, size):
     return [float(x0 + np.median(xs)), float(y0 + rows[-1])], []
 
 
+def debug_parts(pid, rgb, alpha, omap, cut):
+    """A picture of how a piece was cut: every part in its own colour, hinges as dots."""
+    rng = np.random.default_rng(7)
+    cols = rng.integers(70, 255, (len(cut) + 1, 3))
+    cols[0] = (70, 70, 80)
+    vis = np.where((alpha > 0)[..., None], cols[omap], 0).astype(np.uint8)
+    for i, p in enumerate(cut):
+        cx, cy = int(p.pivot[0]), int(p.pivot[1])
+        vis[max(cy - 7, 0):cy + 8, max(cx - 7, 0):cx + 8] = (255, 255, 255) if p.parent < 0 else (255, 60, 60)
+        vis[max(cy - 3, 0):cy + 4, max(cx - 3, 0):cx + 4] = 0
+    os.makedirs(os.path.join(CACHE, 'parts'), exist_ok=True)
+    im = Image.fromarray(vis)
+    im.thumbnail((1500, 1500))
+    im.save(os.path.join(CACHE, 'parts', pid + '.png'))
+
+
 def main():
     print('reading', os.path.relpath(SRC, ROOT))
     psd = read_psd(SRC)
@@ -239,15 +257,47 @@ def main():
             m = mask[y0:y1, x0:x1]
             a = np.where(m, alpha[y0:y1, x0:x1], 0).astype(np.uint8)
             c = rgb[y0:y1, x0:x1]
-            img = Image.fromarray(np.dstack([c, a]), 'RGBA')
             pid = f'L{layer.index:02d}-{k}'
             if not wanted(layer, pid):
                 skipped.append(pid)
                 continue
-            img.save(os.path.join(OUT_IMG, '2x', pid + '.webp'), lossless=True, quality=90, method=6, exact=True)
-            half = img.resize((max(1, round(img.width / 2)), max(1, round(img.height / 2))), Image.LANCZOS)
-            half.save(os.path.join(OUT_IMG, '1x', pid + '.webp'), lossless=True, quality=90, method=6, exact=True)
             root, edges = auto_root(m, (x0, y0, x1, y1), (w, h))
+            tuned = {**tune['layers'].get(str(layer.index), {}), **tune['pieces'].get(pid, {})}
+            rx, ry = tuned.get('root', root)
+            # leaves and fruit that swing on their own
+            parts, atlas = [], None
+            img = Image.fromarray(np.dstack([c, a]), 'RGBA')
+            if not is_title:
+                near = np.zeros(a.shape, bool)
+                e = 6
+                if x0 < e: near[:, :e - x0] = True
+                if y0 < e: near[:e - y0, :] = True
+                if x1 > w - e: near[:, (w - e) - x0:] = True
+                if y1 > h - e: near[(h - e) - y0:, :] = True
+                if os.environ.get('CARD_DUMP'):
+                    np.savez(os.path.join(os.environ['CARD_DUMP'], pid + '.npz'), c=c, a=a, near=near, root=np.array([rx - x0, ry - y0]))
+                body_img, cut, omap = cut_parts(c, a, near, (rx - x0, ry - y0))
+                if cut:
+                    aw, ah, pos = pack(body_img.shape[1], body_img.shape[0], [(p.image.shape[1], p.image.shape[0]) for p in cut])
+                    sheet = np.zeros((ah, aw, 4), np.uint8)
+                    sheet[:body_img.shape[0], :body_img.shape[1]] = body_img
+                    for p, (u, v) in zip(cut, pos):
+                        th, tw = p.image.shape[:2]
+                        sheet[v:v + th, u:u + tw] = p.image
+                        parts.append([int(x0 + p.x), int(y0 + p.y), tw, th, u, v,
+                                      round(float(x0 + p.pivot[0]), 1), round(float(y0 + p.pivot[1]), 1),
+                                      round(p.length, 1), p.area, p.parent])
+                    img = Image.fromarray(sheet, 'RGBA')
+                    atlas = [aw, ah]
+                    debug_parts(pid, c, a, omap, cut)
+            if img.width % 2 or img.height % 2:
+                even = Image.new('RGBA', (img.width + img.width % 2, img.height + img.height % 2))
+                even.paste(img)
+                img = even
+            atlas = atlas or [img.width, img.height]
+            img.save(os.path.join(OUT_IMG, '2x', pid + '.webp'), lossless=True, quality=90, method=6, exact=True)
+            half = img.resize((img.width // 2, img.height // 2), Image.LANCZOS)
+            half.save(os.path.join(OUT_IMG, '1x', pid + '.webp'), lossless=True, quality=90, method=6, exact=True)
             solid = c[a == 255]
             dom = np.median(solid, 0) if len(solid) else np.median(c.reshape(-1, 3), 0)
             pieces.append({
@@ -261,6 +311,8 @@ def main():
                 'edges': edges,
                 'area': int(m.sum()),
                 'colour': '#%02x%02x%02x' % tuple(int(v) for v in dom),
+                'atlas': atlas,
+                'parts': parts,
             })
         print(f'  layer {layer.index:2d} {layer.name!r}: {n} piece(s)' + ('' if layer.visible else ' (hidden)'))
 
@@ -277,8 +329,10 @@ def main():
         print('left out (hidden in the artwork, not turned on in scene.tune.json):', ', '.join(skipped))
     scene = {'width': w, 'height': h, 'background': background or '#1f3d30', 'pieces': pieces}
     with open(OUT_JSON, 'w') as f:
-        json.dump(scene, f, indent=1)
-        f.write('\n')
+        text = json.dumps(scene, indent=1)
+        # one part per line keeps the file readable and small
+        text = re.sub(r'\[\s*(-?[\d.]+(?:,\s*-?[\d.]+)+)\s*\]', lambda mo: '[' + re.sub(r'\s+', '', mo.group(1)) + ']', text)
+        f.write(text + '\n')
     size = lambda tier: sum(os.path.getsize(os.path.join(OUT_IMG, tier, n)) for n in os.listdir(os.path.join(OUT_IMG, tier)))
     print(f'{len(pieces)} pieces -> 1x {size("1x") / 1e6:.2f} MB, 2x {size("2x") / 1e6:.2f} MB')
 

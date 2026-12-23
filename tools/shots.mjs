@@ -6,7 +6,7 @@ import { mkdir } from 'node:fs/promises';
 
 const base = process.argv[2] ?? 'http://localhost:5173/';
 const out = process.env.SHOTS_DIR ?? 'shots';
-const sizes = { desktop: [1440, 900, 1], phone: [390, 844, 2], tablet: [820, 1180, 1] };
+const sizes = { desktop: [1440, 900, 1], retina: [1440, 900, 2], phone: [390, 844, 2], tablet: [820, 1180, 1] };
 const moments = [0, 0.18, 0.34, 0.5, 0.62, 0.75, 1];
 const custom = process.argv.slice(3);
 
@@ -30,7 +30,7 @@ for (const job of jobs) {
   const [width, height, deviceScaleFactor] = sizes[job.device];
   const page = await browser.newPage();
   await page.setViewport({ width, height, deviceScaleFactor });
-  page.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(`  [${job.name}] ${m.type()}: ${m.text()}`));
+  page.on('console', (m) => ['error', 'warning', 'warn'].includes(m.type()) && console.log(`  [${job.name}] ${m.type()}: ${m.text()}`));
   page.on('pageerror', (e) => console.log(`  [${job.name}] page error: ${e.message}`));
   await page.goto(base + job.path, { waitUntil: 'networkidle0' });
   await page.waitForFunction('window.__cardReady === true || window.__ready === true', { timeout: 30000 }).catch(() => console.log(`  [${job.name}] not ready after 30s`));

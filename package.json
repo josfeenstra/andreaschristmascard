@@ -20,6 +20,7 @@
   "dependencies": {
     "@fontsource/archivo": "^5.1.0",
     "@fontsource/archivo-black": "^5.1.0",
+    "@fontsource/caveat": "^5.3.1",
     "qrcode-generator": "^1.4.4"
   }
 }
